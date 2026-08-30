@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub Signup Value Picker",
+  "version": "1.0.0",
+  "description": "Shows saved values when selected GitHub signup fields are clicked.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://github.com/signup",
+        "https://github.com/signup/*"
+      ],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["data/*.json"],
+      "matches": ["https://github.com/*"]
+    }
+  ]
+}
